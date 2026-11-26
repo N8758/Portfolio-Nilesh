@@ -115,6 +115,16 @@ export default function Experience() {
       <div className="exp-blob exp-blob-2" />
 
       <div className="exp-inner">
+        <div className="achievement-banner" role="article" aria-label="CIMET AI Hiring Hackathon finalist achievement">
+          <div className="achievement-icon" aria-hidden="true">🏆</div>
+          <div className="achievement-copy">
+            <span className="achievement-kicker">Achievement &amp; Recognition</span>
+            <h2>FINALIST</h2>
+            <p>CIMET AI HIRING HACKATHON</p>
+            <span className="achievement-organizer">HackCulture</span>
+          </div>
+          <span className="achievement-badge">FINALIST</span>
+        </div>
 
         {/* ── EDUCATION ── */}
         <div className="exp-col">

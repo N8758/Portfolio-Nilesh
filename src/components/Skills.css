@@ -1147,3 +1147,49 @@
     transform: none !important;
   }
 }
+
+.sk-section {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(30, 64, 175, 0.18), transparent 48%),
+    linear-gradient(180deg, #080b13, #0b0f1a 56%, #080b13);
+}
+
+.sk-panel,
+.sk-domain-banner,
+.sk-overview-card,
+.sk-strength-card,
+.sk-footer-stat {
+  border-color: rgba(148, 163, 184, 0.13);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.2);
+}
+
+.sk-skill-card {
+  background: linear-gradient(145deg, rgba(19, 25, 37, 0.92), rgba(12, 17, 27, 0.92));
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.14);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease, background 0.28s ease;
+}
+
+.sk-skill-card:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--category-color) 45%, transparent);
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.28), 0 0 22px color-mix(in srgb, var(--category-color) 8%, transparent);
+}
+
+.sk-overview-card,
+.sk-strength-card {
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.sk-overview-card:hover,
+.sk-strength-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sk-skill-card,
+  .sk-overview-card,
+  .sk-strength-card {
+    transition: none;
+  }
+}

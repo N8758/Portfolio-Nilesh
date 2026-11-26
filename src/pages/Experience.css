@@ -47,6 +47,79 @@
   align-items: start;
 }
 
+.achievement-banner {
+  grid-column: 1 / -1;
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 18px;
+  overflow: hidden;
+  margin-bottom: 18px;
+  padding: 22px 24px;
+  border: 1px solid rgba(251, 191, 36, 0.28);
+  border-radius: 18px;
+  background:
+    linear-gradient(135deg, rgba(251, 191, 36, 0.12), transparent 58%),
+    linear-gradient(145deg, #141414, #1c1c1c);
+  box-shadow: 0 18px 44px rgba(251, 191, 36, 0.08);
+}
+
+.achievement-icon {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  border-radius: 16px;
+  background: rgba(251, 191, 36, 0.08);
+  font-size: 28px;
+}
+
+.achievement-copy {
+  min-width: 0;
+}
+
+.achievement-kicker {
+  display: block;
+  margin-bottom: 4px;
+  color: #fbbf24;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+}
+
+.achievement-copy h2 {
+  margin: 0;
+  color: #fff;
+  font-size: 24px;
+  line-height: 1.15;
+}
+
+.achievement-copy p {
+  margin: 5px 0 2px;
+  color: #dbeafe;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.achievement-organizer {
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.achievement-badge {
+  padding: 8px 12px;
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  border-radius: 999px;
+  color: #fbbf24;
+  background: rgba(251, 191, 36, 0.08);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+
 /* ── Column header ── */
 .exp-col-header {
   display: flex;
@@ -280,6 +353,16 @@
   .exp-section {
     padding: 60px 16px 70px;
   }
+  .achievement-banner {
+    grid-template-columns: auto 1fr;
+    padding: 18px;
+  }
+  .achievement-badge {
+    display: none;
+  }
+  .achievement-copy h2 {
+    font-size: 20px;
+  }
   .exp-col-title {
     font-size: 24px;
   }
@@ -298,5 +381,86 @@
   .edu-card {
     flex-direction: column;
     gap: 10px;
+  }
+}
+
+.exp-section {
+  background:
+    radial-gradient(ellipse at 82% 10%, rgba(167, 139, 250, 0.08), transparent 34%),
+    linear-gradient(180deg, #090b12, #0d1018);
+}
+
+.achievement-banner {
+  border-color: rgba(251, 191, 36, 0.24);
+  background:
+    radial-gradient(ellipse at 0% 50%, rgba(251, 191, 36, 0.12), transparent 45%),
+    linear-gradient(145deg, rgba(20, 24, 35, 0.98), rgba(13, 16, 25, 0.98));
+  animation: achievementIn 0.82s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.achievement-banner:hover {
+  transform: translateY(-4px);
+  border-color: rgba(251, 191, 36, 0.48);
+  box-shadow: 0 24px 58px rgba(0, 0, 0, 0.32), 0 0 32px rgba(251, 191, 36, 0.08);
+}
+
+.achievement-icon {
+  animation: achievementGlow 4s ease-in-out infinite;
+}
+
+@keyframes achievementIn {
+  from { opacity: 0; transform: translateY(16px) scale(0.99); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes achievementGlow {
+  0%, 100% { box-shadow: 0 0 0 rgba(251, 191, 36, 0); }
+  50% { box-shadow: 0 0 24px rgba(251, 191, 36, 0.17); }
+}
+
+.edu-card,
+.tl-card {
+  border-color: rgba(148, 163, 184, 0.12);
+  background: linear-gradient(145deg, rgba(20, 24, 35, 0.95), rgba(13, 16, 25, 0.95));
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.2);
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.3s ease;
+}
+
+.edu-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(56, 189, 248, 0.34);
+  box-shadow: 0 20px 46px rgba(0, 0, 0, 0.3), 0 0 25px rgba(56, 189, 248, 0.05);
+}
+
+.tl-item {
+  animation: timelineReveal 0.62s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--timeline-index, 0) * 55ms);
+}
+
+.tl-item:nth-child(2) { animation-delay: 55ms; }
+.tl-item:nth-child(3) { animation-delay: 110ms; }
+.tl-item:nth-child(4) { animation-delay: 165ms; }
+.tl-item:nth-child(5) { animation-delay: 220ms; }
+.tl-item:nth-child(6) { animation-delay: 275ms; }
+.tl-item:nth-child(7) { animation-delay: 330ms; }
+.tl-item:nth-child(8) { animation-delay: 385ms; }
+
+.tl-card:hover {
+  transform: translateX(5px);
+  border-color: rgba(56, 189, 248, 0.28);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+}
+
+@keyframes timelineReveal {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .achievement-banner,
+  .achievement-icon,
+  .tl-item {
+    animation: none;
   }
 }

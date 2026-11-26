@@ -718,3 +718,56 @@
     animation: none;
   }
 }
+
+/* Cinematic depth and a restrained ambient particle field. */
+.hm-section::after {
+  content: "";
+  position: absolute;
+  inset: -10%;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.32;
+  background-image:
+    radial-gradient(circle, rgba(186, 230, 253, 0.7) 0 1px, transparent 1.8px),
+    radial-gradient(circle, rgba(167, 139, 250, 0.58) 0 1px, transparent 1.8px);
+  background-size: 137px 151px, 211px 193px;
+  background-position: 13px 29px, 81px 97px;
+  animation: hmParticleDrift 34s linear infinite;
+}
+
+@keyframes hmParticleDrift {
+  to { background-position: 150px -122px, -130px 290px; }
+}
+
+.hm-photo-img {
+  transition: transform 0.65s var(--hm-ease), box-shadow 0.5s ease, border-color 0.4s ease;
+}
+
+.hm-photo:hover .hm-photo-img {
+  transform: scale(1.035);
+  border-color: rgba(125, 211, 252, 0.62);
+  box-shadow: 0 0 62px rgba(59, 130, 246, 0.32), 0 26px 70px rgba(0, 0, 0, 0.58);
+}
+
+.hm-section::before {
+  animation: hmGridShift 36s linear infinite;
+}
+
+.hm-section {
+  background:
+    radial-gradient(300px circle at var(--pointer-x, 52%) var(--pointer-y, 42%), rgba(56, 189, 248, 0.1), transparent 72%),
+    radial-gradient(ellipse at 20% 0%, rgba(37, 99, 235, 0.14), transparent 50%),
+    #06080f;
+  transition: background-position 0.16s ease-out;
+}
+
+@keyframes hmGridShift {
+  to { background-position: 56px 56px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hm-section::after,
+  .hm-section::before {
+    animation: none !important;
+  }
+}

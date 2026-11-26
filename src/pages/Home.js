@@ -29,6 +29,15 @@ export default function Home() {
   const [pause, setPause] = useState(false);
   const timeoutRef = useRef(null);
 
+  const handlePointerMove = (event) => {
+    if (event.pointerType !== "mouse") return;
+    const bounds = event.currentTarget.getBoundingClientRect();
+    const x = ((event.clientX - bounds.left) / bounds.width) * 100;
+    const y = ((event.clientY - bounds.top) / bounds.height) * 100;
+    event.currentTarget.style.setProperty("--pointer-x", `${x}%`);
+    event.currentTarget.style.setProperty("--pointer-y", `${y}%`);
+  };
+
   useEffect(() => {
     if (pause) {
       timeoutRef.current = setTimeout(() => {
@@ -63,7 +72,7 @@ export default function Home() {
   }, [displayed, deleting, pause, roleIndex]);
 
   return (
-    <section className="hm-section" id="home">
+    <section className="hm-section" id="home" onPointerMove={handlePointerMove}>
       {/* Background */}
       <div className="hm-blob hm-blob-1" aria-hidden="true" />
       <div className="hm-blob hm-blob-2" aria-hidden="true" />
@@ -143,7 +152,7 @@ export default function Home() {
               width="320"
               height="320"
               decoding="async"
-              fetchpriority="high"
+              fetchPriority="high"
             />
 
             {/* Floating cards */}
